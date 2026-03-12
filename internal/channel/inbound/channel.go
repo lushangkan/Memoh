@@ -60,20 +60,20 @@ type mediaIngestor interface {
 
 // ChannelInboundProcessor routes channel inbound messages to the chat gateway.
 type ChannelInboundProcessor struct {
-	runner        flow.Runner
-	routeResolver RouteResolver
-	message       messagepkg.Writer
-	mediaService  mediaIngestor
-	reactor       channelReactor
-	inboxService  *inbox.Service
+	runner         flow.Runner
+	routeResolver  RouteResolver
+	message        messagepkg.Writer
+	mediaService   mediaIngestor
+	reactor        channelReactor
+	inboxService   *inbox.Service
 	commandHandler *command.Handler
-	registry      *channel.Registry
-	logger        *slog.Logger
-	jwtSecret     string
-	tokenTTL      time.Duration
-	identity      *IdentityResolver
-	acl           chatACL
-	observer      channel.StreamObserver
+	registry       *channel.Registry
+	logger         *slog.Logger
+	jwtSecret      string
+	tokenTTL       time.Duration
+	identity       *IdentityResolver
+	acl            chatACL
+	observer       channel.StreamObserver
 }
 
 // NewChannelInboundProcessor creates a processor with channel identity-based resolution.
