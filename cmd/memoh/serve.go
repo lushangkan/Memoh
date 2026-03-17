@@ -218,6 +218,7 @@ func provideConfig() (config.Config, error) {
 	if err != nil {
 		return config.Config{}, fmt.Errorf("load config: %w", err)
 	}
+	cfg.ApplyHTTPProxyEnvironment()
 	return cfg, nil
 }
 

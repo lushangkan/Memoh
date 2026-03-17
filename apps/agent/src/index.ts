@@ -2,12 +2,13 @@ import { Elysia } from 'elysia'
 import { chatModule } from './modules/chat'
 import { corsMiddleware } from './middlewares/cors'
 import { errorMiddleware } from './middlewares/error'
-import { loadConfig, getBaseUrl as getBaseUrlByConfig } from '@memoh/config'
+import { applyHttpProxyEnvironment, loadConfig, getBaseUrl as getBaseUrlByConfig } from '@memoh/config'
 import { AgentAuthContext, AuthFetcher } from '@memoh/agent'
 
 const configuredPath = process.env.MEMOH_CONFIG_PATH?.trim() || process.env.CONFIG_PATH?.trim()
 const configPath = configuredPath && configuredPath.length > 0 ? configuredPath : '../../config.toml'
 const config = loadConfig(configPath)
+applyHttpProxyEnvironment(config)
 
 export const getBaseUrl = () => {
   return getBaseUrlByConfig(config)

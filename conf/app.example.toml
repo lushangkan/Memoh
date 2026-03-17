@@ -9,6 +9,9 @@ format = "text"
 [server]
 addr = ":8080"
 
+# Global outbound HTTP/HTTPS proxy used by external network requests.
+http_proxy = ""
+
 [admin]
 username = "admin"
 password = "admin123"

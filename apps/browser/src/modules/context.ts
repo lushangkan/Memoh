@@ -5,6 +5,22 @@ import { BrowserContextConfigModel } from '../models'
 import { getBrowser } from '../browser'
 import { actionModule } from './action'
 
+const getGlobalProxy = () => {
+  const raw = process.env.HTTP_PROXY?.trim() || process.env.http_proxy?.trim()
+  if (!raw) return undefined
+  try {
+    const parsed = new URL(raw)
+    const proxy = {
+      server: parsed.origin,
+      username: parsed.username ? decodeURIComponent(parsed.username) : undefined,
+      password: parsed.password ? decodeURIComponent(parsed.password) : undefined,
+    }
+    return proxy
+  } catch {
+    return { server: raw }
+  }
+}
+
 export const contextModule = new Elysia({ prefix: '/context' })
   .use(actionModule)
   .get('/:id/exists', ({ params }) => {
@@ -37,7 +53,7 @@ export const contextModule = new Elysia({ prefix: '/context' })
         permissions: config.permissions,
         extraHTTPHeaders: config.extraHTTPHeaders,
         ignoreHTTPSErrors: config.ignoreHTTPSErrors,
-        proxy: config.proxy,
+        proxy: config.proxy ?? getGlobalProxy(),
       })
       storage.set(id, { id, name, core, context, config })
       return { id, name, core, config }

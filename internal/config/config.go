@@ -39,6 +39,7 @@ type Config struct {
 	Postgres       PostgresConfig       `toml:"postgres"`
 	Qdrant         QdrantConfig         `toml:"qdrant"`
 	Sparse         SparseConfig         `toml:"sparse"`
+	HTTPProxy      string               `toml:"http_proxy"`
 	AgentGateway   AgentGatewayConfig   `toml:"agent_gateway"`
 	BrowserGateway BrowserGatewayConfig `toml:"browser_gateway"`
 }
@@ -162,6 +163,53 @@ func (c BrowserGatewayConfig) BaseURL() string {
 		port = 8083
 	}
 	return "http://" + host + ":" + strconv.Itoa(port)
+}
+
+// ApplyHTTPProxyEnvironment exposes the configured global HTTP proxy through
+// standard proxy environment variables so outbound HTTP clients that rely on
+// the default transport can automatically reuse it.
+func (c Config) ApplyHTTPProxyEnvironment() {
+	proxy := strings.TrimSpace(c.HTTPProxy)
+	if proxy == "" {
+		return
+	}
+	for _, key := range []string{"HTTP_PROXY", "HTTPS_PROXY", "http_proxy", "https_proxy"} {
+		_ = os.Setenv(key, proxy)
+	}
+	noProxy := mergeProxyBypassHosts(
+		os.Getenv("NO_PROXY"),
+		os.Getenv("no_proxy"),
+		"localhost",
+		"127.0.0.1",
+		"::1",
+		c.AgentGateway.Host,
+		c.BrowserGateway.Host,
+	)
+	if noProxy == "" {
+		return
+	}
+	for _, key := range []string{"NO_PROXY", "no_proxy"} {
+		_ = os.Setenv(key, noProxy)
+	}
+}
+
+func mergeProxyBypassHosts(values ...string) string {
+	seen := make(map[string]struct{}, len(values))
+	out := make([]string, 0, len(values))
+	for _, value := range values {
+		for _, part := range strings.Split(value, ",") {
+			host := strings.TrimSpace(part)
+			if host == "" {
+				continue
+			}
+			if _, ok := seen[host]; ok {
+				continue
+			}
+			seen[host] = struct{}{}
+			out = append(out, host)
+		}
+	}
+	return strings.Join(out, ",")
 }
 
 func Load(path string) (Config, error) {
