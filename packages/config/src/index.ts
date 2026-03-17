@@ -9,7 +9,7 @@ export const loadConfig = (path: string = './config.toml'): Config => {
 
 export const getHttpProxy = (config: Config): string | undefined => {
   const proxy = config.http_proxy?.trim()
-  return proxy ? proxy : undefined
+  return proxy || undefined
 }
 
 const extractHost = (raw?: string): string | undefined => {

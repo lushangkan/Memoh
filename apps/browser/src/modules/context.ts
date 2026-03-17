@@ -11,7 +11,7 @@ const getGlobalProxy = () => {
   try {
     const parsed = new URL(raw)
     const proxy = {
-      server: `${parsed.protocol}//${parsed.host}`,
+      server: parsed.origin,
       username: parsed.username ? decodeURIComponent(parsed.username) : undefined,
       password: parsed.password ? decodeURIComponent(parsed.password) : undefined,
     }
