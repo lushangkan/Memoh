@@ -1,6 +1,7 @@
 export interface Config {
   log: LogConfig;
   server: ServerConfig;
+  http_proxy?: string;
   admin: AdminConfig;
   auth: AuthConfig;
   containerd: ContainerdConfig;
@@ -80,4 +81,3 @@ export interface WebConfig {
   host: string;
   port: number;
 }
-

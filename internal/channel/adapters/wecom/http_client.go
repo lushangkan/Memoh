@@ -64,6 +64,7 @@ func NewHTTPClient(opts HTTPClientOptions) *HTTPClient {
 		transport := opts.Transport
 		if transport == nil {
 			transport = &http.Transport{
+				Proxy:                 http.ProxyFromEnvironment,
 				MaxIdleConns:          opts.MaxIdleConns,
 				MaxIdleConnsPerHost:   opts.MaxIdleConnsPerHost,
 				IdleConnTimeout:       opts.IdleConnTimeout,

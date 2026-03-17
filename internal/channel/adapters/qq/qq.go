@@ -70,6 +70,7 @@ func NewQQAdapter(log *slog.Logger) *QQAdapter {
 			Timeout: 30 * time.Second,
 		},
 		dialer: &websocket.Dialer{
+			Proxy:            http.ProxyFromEnvironment,
 			HandshakeTimeout: 15 * time.Second,
 		},
 		apiBaseURL: defaultAPIBaseURL,

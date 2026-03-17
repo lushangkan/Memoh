@@ -701,6 +701,7 @@ func (r *Resolver) StreamChatWS(
 	)
 
 	dialer := websocket.Dialer{
+		Proxy:            http.ProxyFromEnvironment,
 		HandshakeTimeout: r.timeout,
 	}
 	conn, resp, err := dialer.DialContext(ctx, wsURL, nil)

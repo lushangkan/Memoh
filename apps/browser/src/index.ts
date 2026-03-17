@@ -1,5 +1,5 @@
 import { Elysia } from 'elysia'
-import { loadConfig } from '@memoh/config'
+import { applyHttpProxyEnvironment, loadConfig } from '@memoh/config'
 import { corsMiddleware } from './middlewares/cors'
 import { errorMiddleware } from './middlewares/error'
 import { initBrowsers, browsers } from './browser'
@@ -10,6 +10,7 @@ import { coresModule } from './modules/cores'
 const configuredPath = process.env.MEMOH_CONFIG_PATH?.trim() || process.env.CONFIG_PATH?.trim()
 const configPath = configuredPath && configuredPath.length > 0 ? configuredPath : '../../config.toml'
 const config = loadConfig(configPath)
+applyHttpProxyEnvironment(config)
 
 await initBrowsers()
 
